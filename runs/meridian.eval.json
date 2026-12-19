@@ -1,0 +1,61 @@
+{
+  "programs": [
+    {
+      "program": "wms-cloud",
+      "rules_rag": "AMBER",
+      "reported": "GREEN",
+      "assessed": "AMBER",
+      "checks": {
+        "status": true,
+        "mismatch": true,
+        "risk:schedule": true,
+        "vision_signal": true
+      }
+    },
+    {
+      "program": "tms-mod",
+      "rules_rag": "RED",
+      "reported": "AMBER",
+      "assessed": "RED",
+      "checks": {
+        "status": true,
+        "mismatch": true,
+        "escalation": true,
+        "risk:vendor": false,
+        "risk:cost|margin": true
+      }
+    },
+    {
+      "program": "pdm-iot",
+      "rules_rag": "GREEN",
+      "reported": "GREEN",
+      "assessed": "GREEN",
+      "checks": {
+        "status": true,
+        "mismatch": true,
+        "escalation": true
+      }
+    },
+    {
+      "program": "cx-ai",
+      "rules_rag": "RED",
+      "reported": "AMBER",
+      "assessed": "RED",
+      "checks": {
+        "status": true,
+        "mismatch": true,
+        "escalation": true,
+        "risk:scope": true,
+        "risk:resource": false,
+        "risk:margin|cost": true,
+        "vision_signal": true
+      }
+    }
+  ],
+  "checks_passed": 17,
+  "checks_total": 19,
+  "score_pct": 89.5,
+  "status_accuracy_llm": "4/4",
+  "status_accuracy_rules_only": "4/4",
+  "pm_self_reported_accuracy": "1/4"
+}

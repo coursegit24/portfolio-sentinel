@@ -1,0 +1,28 @@
+[project]
+name = "portfolio-sentinel"
+version = "0.1.0"
+description = "Offline AI delivery-risk copilot for enterprise program portfolios, powered by Muse Glimmer 1.5 30B running locally via llama.cpp"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.32",
+    "httpx>=0.27",
+    "pydantic>=2.9",
+    "python-multipart>=0.0.12",
+    "matplotlib>=3.9",
+]
+
+[project.scripts]
+sentinel = "sentinel.cli:main"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["sentinel*"]
+
+[tool.setuptools.package-data]
+sentinel = ["static/*"]

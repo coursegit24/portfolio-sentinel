@@ -1,0 +1,5 @@
+id,type,title,severity,owner,status,raised,due
+R-05,Risk,Rating API misses 300 ms p95 latency SLA without caching layer,High,Tech Architect,Open,2026-11-04,2026-12-31
+I-07,Issue,Connectivity vendor has not delivered carrier sandbox credentials + API spec v3,High,Client Vendor Manager,Open,2026-09-20,2026-10-30
+A-08,Action,Decision on Redis caching layer (cost approval),Medium,Client Architect,Open,2026-11-10,2026-11-28
+R-09,Risk,Extra engineers added without change order increase burn,Medium,Delivery Manager,Open,2026-11-28,2026-12-15

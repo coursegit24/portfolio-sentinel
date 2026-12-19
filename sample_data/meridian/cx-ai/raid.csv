@@ -1,0 +1,4 @@
+id,type,title,severity,owner,status,raised,due
+R-14,Risk,Lead data scientist resignation - single point of failure on intent model,High,Delivery Manager,Open,2026-12-05,2026-12-23
+A-15,Action,Raise change request for ES/PT language scope,High,PM,Open,2026-11-12,2026-11-22
+I-16,Issue,Client milestone M3 payment on hold pending containment target,Medium,Client Finance,Open,2026-11-15,2026-11-30

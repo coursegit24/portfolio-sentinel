@@ -1,0 +1,5 @@
+{
+  "client": "Meridian Freight & Industrial (fictional)",
+  "as_of": "2026-12-14",
+  "programs": ["wms-cloud", "tms-mod", "pdm-iot", "cx-ai"]
+}

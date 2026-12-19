@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Sentinel</title>
+<style>
+  :root { --bg:#0f1720; --panel:#16212d; --line:#243445; --text:#e6edf3; --mute:#8aa0b4;
+          --green:#2ea36b; --amber:#d9a21b; --red:#d6453d; --accent:#4f9dff; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.5 "Segoe UI", system-ui, sans-serif; background:var(--bg); color:var(--text); }
+  header { display:flex; align-items:center; gap:16px; padding:16px 28px; border-bottom:1px solid var(--line); }
+  header h1 { font-size:18px; margin:0; letter-spacing:.3px; }
+  header .tag { font-size:12px; color:var(--mute); }
+  .pill { padding:3px 10px; border-radius:99px; font-size:12px; border:1px solid var(--line); color:var(--mute); }
+  .pill.up { color:var(--green); border-color:var(--green); }
+  .pill.down { color:var(--red); border-color:var(--red); }
+  main { padding:20px 28px; display:grid; grid-template-columns: 1fr 420px; gap:20px; }
+  .bar { display:flex; gap:10px; align-items:center; margin-bottom:16px; grid-column:1/-1; }
+  select, button { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:8px 12px; font:inherit; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; cursor:pointer; font-weight:600; }
+  button:disabled { opacity:.5; cursor:default; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap:16px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  .card h3 { margin:0 0 6px; font-size:15px; }
+  .rag { display:inline-block; min-width:62px; text-align:center; padding:2px 8px; border-radius:4px; font-weight:700; font-size:12px; color:#fff; }
+  .GREEN { background:var(--green); } .AMBER { background:var(--amber); color:#1b1300; } .RED { background:var(--red); } .PENDING { background:#3a4a5c; }
+  .vs { display:flex; align-items:center; gap:8px; margin:8px 0; font-size:12px; color:var(--mute); }
+  .mismatch { color:var(--amber); font-weight:600; font-size:12px; margin:4px 0; }
+  .kpis { display:grid; grid-template-columns: repeat(3,1fr); gap:6px; margin:10px 0; }
+  .kpi { background:#0f1924; border:1px solid var(--line); border-radius:6px; padding:6px 8px; }
+  .kpi b { display:block; font-size:16px; } .kpi span { font-size:11px; color:var(--mute); }
+  .steps { font-size:12px; color:var(--mute); margin:6px 0; min-height:18px; }
+  .risk { border-left:3px solid var(--line); padding:4px 8px; margin:6px 0; font-size:12.5px; }
+  .risk.high, .risk.critical { border-color:var(--red); } .risk.medium { border-color:var(--amber); }
+  .risk .t { font-weight:600; } .risk .a { color:var(--accent); }
+  .thumbs img { width:100%; border-radius:6px; border:1px solid var(--line); margin-top:6px; }
+  .chartnote { font-size:12px; color:var(--mute); font-style:italic; }
+  aside .card { margin-bottom:16px; }
+  #brief { font-size:13px; }
+  #brief h4 { margin:12px 0 4px; font-size:13.5px; color:var(--accent); }
+  #brief p { margin:4px 0; } #brief ul, #brief ol { margin:4px 0; padding-left:18px; } #brief li { margin:3px 0; }
+  #brief table { border-collapse: collapse; width:100%; font-size:12px; margin:6px 0; }
+  #brief th, #brief td { border:1px solid var(--line); padding:4px 6px; text-align:left; vertical-align:top; }
+  #brief th { background:#0f1924; }
+  .email { white-space:pre-wrap; font-size:12.5px; background:#0f1924; border:1px solid var(--line); border-radius:6px; padding:10px; margin-top:8px; }
+  #stats { font-size:12px; color:var(--mute); }
+  .flag { font-size:11.5px; color:var(--amber); }
+  .spinner { display:inline-block; width:10px; height:10px; border:2px solid var(--mute); border-top-color:transparent; border-radius:50%; animation:spin 1s linear infinite; margin-right:6px; vertical-align:-1px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>🛰️ Portfolio Sentinel</h1>
+  <span class="tag">Offline delivery-risk copilot · Muse Glimmer 1.5 30B (INT4 GGUF) · llama.cpp · 100% on-device</span>
+  <span style="flex:1"></span>
+  <span id="llm" class="pill">LLM: checking…</span>
+</header>
+<main>
+  <div class="bar">
+    <select id="pf"></select>
+    <button id="run" class="primary">Analyze portfolio</button>
+    <button id="last">Show last run</button>
+    <label class="pill" style="cursor:pointer">Upload portfolio .zip <input id="up" type="file" accept=".zip" hidden></label>
+    <span id="clock" class="tag"></span>
+  </div>
+  <section>
+    <div id="cards" class="grid"></div>
+  </section>
+  <aside>
+    <div class="card"><h3>Executive brief</h3><div id="brief" class="tag">Run an analysis to generate the brief.</div></div>
+    <div class="card"><h3>Escalation drafts</h3><div id="emails" class="tag">None yet.</div></div>
+    <div class="card"><h3>Run telemetry</h3><div id="stats">—</div></div>
+  </aside>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let t0 = 0, timer = null, briefText = "";
+
+async function health() {
+  const h = await fetch("/api/health").then(r => r.json()).catch(() => ({llm:"down"}));
+  const el = $("#llm"); el.textContent = "LLM: " + (h.llm === "up" ? "local server up" : "offline");
+  el.className = "pill " + (h.llm === "up" ? "up" : "down");
+}
+async function loadPortfolios(select) {
+  const list = await fetch("/api/portfolios").then(r => r.json());
+  $("#pf").innerHTML = list.map(p => `<option value="${esc(p.id)}">${esc(p.client)} — ${p.programs} programs</option>`).join("");
+  if (select) $("#pf").value = select;
+}
+function card(p, pfId) {
+  return `<div class="card" id="c-${esc(p.id)}">
+    <h3>${esc(p.name)}</h3>
+    <div class="vs">PM-reported <span class="rag PENDING" data-k="rep">…</span> → Sentinel <span class="rag PENDING" data-k="ass">…</span></div>
+    <div class="mismatch" data-k="mm"></div>
+    <div class="kpis" data-k="kpis"></div>
+    <div data-k="flags"></div>
+    <div class="steps" data-k="steps"></div>
+    <div data-k="headline"></div>
+    <div data-k="risks"></div>
+    <div class="thumbs">${p.images.map(i => `<img src="/api/image/${encodeURIComponent(pfId)}/${encodeURIComponent(p.id)}/${encodeURIComponent(i)}" alt="${esc(i)}">`).join("")}</div>
+    <div data-k="charts"></div>
+  </div>`;
+}
+const part = (pid, k) => document.querySelector(`#c-${CSS.escape(pid)} [data-k="${k}"]`);
+
+function onEvent(e, pfId) {
+  switch (e.event) {
+    case "start":
+      $("#cards").innerHTML = e.programs.map(p => card(p, pfId)).join("");
+      break;
+    case "metrics": {
+      const m = e.metrics;
+      part(e.program, "kpis").innerHTML =
+        `<div class="kpi"><b>${m.cpi ?? "–"}</b><span>CPI (cost)</span></div>
+         <div class="kpi"><b>${m.spi ?? "–"}</b><span>SPI (schedule)</span></div>
+         <div class="kpi"><b>${m.margin_pct_last_month ?? "–"}%</b><span>Margin, last month</span></div>`;
+      part(e.program, "flags").innerHTML = m.flags.map(f => `<div class="flag">⚑ ${esc(f)}</div>`).join("");
+      break; }
+    case "step":
+      if (e.program === "portfolio") { $("#brief").innerHTML = `<span class="spinner"></span>${esc(e.step)}…`; briefText = ""; }
+      else if (e.step.startsWith("Drafting")) {
+        const box = $("#emails"); box.classList.remove("tag");
+        const sp = document.getElementById("email-progress") || box.appendChild(Object.assign(document.createElement("div"), {id: "email-progress", className: "steps"}));
+        sp.innerHTML = `<span class="spinner"></span>Drafting escalation email: ${esc(e.program)}`;
+      }
+      else { const s = part(e.program, "steps"); if (s) s.innerHTML = `<span class="spinner"></span>${esc(e.step)}`; }
+      break;
+    case "program_done": {
+      const r = e.result.review, pid = e.program;
+      const rep = part(pid, "rep"), ass = part(pid, "ass");
+      rep.className = "rag " + r.reported_status; rep.textContent = r.reported_status;
+      ass.className = "rag " + r.assessed_status; ass.textContent = r.assessed_status;
+      part(pid, "mm").textContent = r.status_mismatch ? "⚠ Narrative is more optimistic than the evidence" : "";
+      part(pid, "steps").textContent = `Analyzed in ${e.result.seconds}s · confidence ${r.confidence}`;
+      part(pid, "headline").innerHTML = `<p><b>${esc(r.headline)}</b></p>`;
+      part(pid, "risks").innerHTML = (r.top_risks || []).map(x =>
+        `<div class="risk ${esc(x.severity)}"><div class="t">${esc(x.title)} · ${esc(x.category)} · ${esc(x.severity)}</div>
+         <div>${esc(x.evidence)}</div><div class="a">→ ${esc(x.recommended_action)}</div></div>`).join("");
+      part(pid, "charts").innerHTML = (e.result.charts || []).map(c =>
+        `<div class="chartnote">👁 ${esc(c.image)}: ${esc(c.key_observation)} (trend: ${esc(c.trend)})</div>`).join("");
+      break; }
+    case "brief_token":
+      briefText += e.text; $("#brief").innerHTML = md(briefText); break;
+    case "brief":
+      $("#brief").innerHTML = md(e.markdown); break;
+    case "email": {
+      const box = $("#emails"); box.classList.remove("tag");
+      document.getElementById("email-progress")?.remove();
+      if (box.textContent === "None yet.") box.innerHTML = "";
+      box.insertAdjacentHTML("beforeend", `<div><b>${esc(e.program)}</b><div class="email">${esc(e.text).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</div></div>`); break; }
+    case "done": {
+      const u = e.usage;
+      $("#stats").innerHTML = `Total ${e.total_seconds}s · ${u.llm_calls} local LLM calls<br>
+        ${u.prompt_tokens} prompt + ${u.completion_tokens} generated tokens<br>
+        Prompt processing ≈ ${u.avg_prompt_tokens_per_s ?? "–"} tok/s · Generation ≈ ${u.avg_generation_tokens_per_s ?? "–"} tok/s<br>
+        Data sent to cloud: <b>0 bytes</b>`;
+      finish(); break; }
+    case "error":
+      alert("Error: " + e.message); finish(); break;
+  }
+}
+function finish() { clearInterval(timer); $("#run").disabled = false; }
+
+// Minimal markdown -> HTML for the brief (headings, bold, lists, tables). Input is escaped first.
+function md(src) {
+  const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  const out = []; let list = null, table = [];
+  const flushTable = () => {
+    if (!table.length) return;
+    const rows = table.filter(r => !/^\|\s*-/.test(r)).map(r => r.replace(/^\||\|$/g, "").split("|").map(c => c.trim()));
+    out.push("<table>" + rows.map((r, i) => "<tr>" + r.map(c => i ? `<td>${inline(c)}</td>` : `<th>${inline(c)}</th>`).join("") + "</tr>").join("") + "</table>");
+    table = [];
+  };
+  const flushList = () => { if (list) { out.push(`</${list}>`); list = null; } };
+  for (const raw of src.split("\n")) {
+    const line = raw.trim();
+    if (line.startsWith("|")) { flushList(); table.push(line); continue; }
+    flushTable();
+    let m;
+    if ((m = line.match(/^(#{1,4})\s+(.*)/))) { flushList(); out.push(`<h4>${inline(m[2])}</h4>`); }
+    else if ((m = line.match(/^[-*]\s+(.*)/))) { if (list !== "ul") { flushList(); out.push("<ul>"); list = "ul"; } out.push(`<li>${inline(m[1])}</li>`); }
+    else if ((m = line.match(/^\d+\.\s+(.*)/))) { if (list !== "ol") { flushList(); out.push("<ol>"); list = "ol"; } out.push(`<li>${inline(m[1])}</li>`); }
+    else if (line) { flushList(); out.push(`<p>${inline(line)}</p>`); }
+  }
+  flushTable(); flushList();
+  return out.join("");
+}
+
+// Re-display the last saved run (real model output from runs/<id>.json) without re-running the model.
+async function showLast() {
+  const pfId = $("#pf").value;
+  const r = await fetch(`/api/last/${encodeURIComponent(pfId)}`);
+  if (!r.ok) return alert("No saved run yet - click Analyze portfolio first.");
+  const d = await r.json();
+  $("#emails").className = "tag"; $("#emails").textContent = "None yet.";
+  onEvent({event: "start", programs: d.programs.map(p => ({id: p.program_id, name: p.name, images: d.program_images[p.program_id] || []}))}, pfId);
+  for (const p of d.programs) {
+    onEvent({event: "metrics", program: p.program_id, metrics: p.metrics}, pfId);
+    onEvent({event: "program_done", program: p.program_id, result: p}, pfId);
+  }
+  onEvent({event: "brief", markdown: d.brief_markdown}, pfId);
+  for (const [pid, text] of Object.entries(d.escalation_emails)) onEvent({event: "email", program: pid, text}, pfId);
+  onEvent({event: "done", usage: d.usage, total_seconds: d.total_seconds}, pfId);
+  $("#clock").textContent = `Saved run · ${new Date(d.saved_at * 1000).toLocaleString()} · ${Math.round(d.total_seconds / 60)} min on-device`;
+}
+$("#last").onclick = showLast;
+
+$("#run").onclick = () => {
+  const pfId = $("#pf").value;
+  $("#run").disabled = true; $("#emails").className = "tag"; $("#emails").textContent = "None yet.";
+  $("#brief").textContent = "Waiting for program analyses…"; $("#stats").textContent = "—";
+  t0 = Date.now(); clearInterval(timer);
+  timer = setInterval(() => $("#clock").textContent = `⏱ ${Math.round((Date.now()-t0)/1000)}s elapsed`, 1000);
+  const es = new EventSource(`/api/analyze/${encodeURIComponent(pfId)}`);
+  es.onmessage = m => { const e = JSON.parse(m.data); onEvent(e, pfId); if (e.event === "done" || e.event === "error") es.close(); };
+  es.onerror = () => { es.close(); finish(); };
+};
+$("#up").onchange = async ev => {
+  const fd = new FormData(); fd.append("file", ev.target.files[0]);
+  const r = await fetch("/api/upload", { method: "POST", body: fd });
+  if (!r.ok) return alert(await r.text());
+  loadPortfolios((await r.json()).id);
+};
+health(); setInterval(health, 15000); loadPortfolios();
+</script>
+</body>
+</html>

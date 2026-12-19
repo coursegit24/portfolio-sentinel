@@ -1,0 +1,11 @@
+models/
+tools/
+.venv/
+__pycache__/
+*.egg-info/
+*.pyc
+runs/*
+!runs/meridian.json
+!runs/meridian.eval.json
+*.log
+.env

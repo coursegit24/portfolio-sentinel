@@ -1,0 +1,5 @@
+id,type,title,severity,owner,status,raised,due
+R-01,Risk,Client QA environment availability limits test throughput,Medium,Client Infra,Open,2026-10-02,2026-11-30
+I-02,Issue,Item master data quality (dup SKUs) blocks migration rehearsal sign-off,High,Data Lead,Open,2026-11-18,2026-12-05
+A-03,Action,Confirm Wave 1 cutover window with DC operations,Medium,PM,Open,2026-11-25,2026-12-20
+D-04,Decision,Adopt vendor standard putaway logic (no customization),Low,Client Product Owner,Closed,2026-09-10,2026-09-30

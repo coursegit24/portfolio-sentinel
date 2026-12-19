@@ -1,0 +1,4 @@
+id,type,title,severity,owner,status,raised,due
+R-11,Risk,Plant 2 shutdown window may shift during peak season,Low,Client Plant Manager,Open,2026-11-20,2026-12-20
+A-12,Action,Order spare edge gateways for plant 3,Low,Procurement,Closed,2026-10-15,2026-11-15
+I-13,Issue,Telemetry gaps on sorter line 4 (resolved with firmware 2.3),Medium,IoT Lead,Closed,2026-10-28,2026-12-05

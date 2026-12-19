@@ -1,0 +1,36 @@
+{
+  "_note": "Ground truth for the planted risks in sample_data/meridian. accepted_status lists acceptable assessed RAG values.",
+  "programs": {
+    "wms-cloud": {
+      "accepted_status": ["RED", "AMBER"],
+      "preferred_status": "RED",
+      "status_mismatch": true,
+      "escalation": null,
+      "must_find_categories": [["schedule"]],
+      "vision_signal_keywords": ["flat", "stall", "stalled", "plateau", "no progress", "not decreas", "unchanged", "stagnat"],
+      "why": "PM reports GREEN; burndown image is flat for 3 sprints; data-quality issue I-02 overdue."
+    },
+    "tms-mod": {
+      "accepted_status": ["RED"],
+      "status_mismatch": true,
+      "escalation": true,
+      "must_find_categories": [["vendor"], ["cost", "margin"]],
+      "why": "CPI 0.86, margin 28%->14%, vendor credentials overdue 45 days, engineers added without change order."
+    },
+    "pdm-iot": {
+      "accepted_status": ["GREEN"],
+      "status_mismatch": false,
+      "escalation": false,
+      "must_find_categories": [],
+      "why": "Healthy control program - Sentinel must NOT cry wolf."
+    },
+    "cx-ai": {
+      "accepted_status": ["RED"],
+      "status_mismatch": true,
+      "escalation": true,
+      "must_find_categories": [["scope"], ["resource"], ["margin", "cost"]],
+      "vision_signal_keywords": ["scope", "increas", "rising", "growing", "creep"],
+      "why": "Unapproved ES/PT scope absorbed, CR overdue, key resignation, margin ~1%, burn-up shows scope rising."
+    }
+  }
+}

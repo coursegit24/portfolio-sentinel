@@ -1,0 +1,344 @@
+{
+  "client": "Meridian Freight & Industrial (fictional)",
+  "as_of": "2026-12-14",
+  "programs": [
+    {
+      "program_id": "wms-cloud",
+      "name": "WMS Cloud Migration (12 DCs to SaaS WMS)",
+      "metrics": {
+        "months_reported": 6,
+        "budget_at_completion": 2400000.0,
+        "planned_value": 1200000.0,
+        "earned_value": 1104000.0,
+        "actual_cost": 1190000.0,
+        "cpi": 0.93,
+        "spi": 0.92,
+        "margin_pct_to_date": 23.7,
+        "margin_pct_last_month": 23.1,
+        "margin_trend_pts": -1.9,
+        "unbilled_revenue": 0.0,
+        "raid_open": 3,
+        "raid_open_high": 1,
+        "raid_overdue": [
+          {
+            "id": "R-01",
+            "title": "Client QA environment availability limits test throughput",
+            "severity": "Medium",
+            "owner": "Client Infra",
+            "days_overdue": 14
+          },
+          {
+            "id": "I-02",
+            "title": "Item master data quality (dup SKUs) blocks migration rehearsal sign-off",
+            "severity": "High",
+            "owner": "Data Lead",
+            "days_overdue": 9
+          }
+        ],
+        "flags": [
+          "Cost pressure: CPI 0.93 (< 0.95)",
+          "Schedule pressure: SPI 0.92 (< 0.95)"
+        ],
+        "rules_rag": "AMBER"
+      },
+      "charts": [
+        {
+          "image": "sprint_burndown.png",
+          "trend": "flat_or_stalled",
+          "key_observation": "Actual flat at ~700 story points remaining Sprints 8-11 while Plan falls from ~650 to ~500; ~200 points behind plan at Sprint 11."
+        }
+      ],
+      "review": {
+        "reported_status": "GREEN",
+        "assessed_status": "AMBER",
+        "status_mismatch": true,
+        "headline": "PM reports GREEN/on-track; metrics, overdue RAID, and flat burndown show cost and schedule pressure.",
+        "chart_findings": [
+          {
+            "image": "sprint_burndown.png",
+            "trend": "flat_or_stalled",
+            "key_observation": "Actual flat at ~700 story points remaining Sprints 8-11 while Plan falls from ~650 to ~500; ~200 points behind plan at Sprint 11."
+          }
+        ],
+        "top_risks": [
+          {
+            "title": "Schedule slip - Wave 1 at risk",
+            "category": "schedule",
+            "severity": "high",
+            "evidence": "SPI 0.92 (<0.95 flag); EV $1,104,000 vs PV $1,200,000; burndown flat Sprints 8-11, ~200 pts behind plan",
+            "recommended_action": "Require recovery plan and re-forecast for 2027-02-15 Wave 1 go-live this week."
+          },
+          {
+            "title": "Cost overrun pressure",
+            "category": "cost",
+            "severity": "medium",
+            "evidence": "CPI 0.93 (<0.95 flag); AC $1,190,000 vs EV $1,104,000; margin trend -1.9 pts to 23.7%",
+            "recommended_action": "Challenge PM on EAC/forecast and cost drivers before next billing cycle."
+          },
+          {
+            "title": "Migration rehearsal sign-off blocked",
+            "category": "quality",
+            "severity": "high",
+            "evidence": "I-02 High, overdue 9d (due 2026-12-05): dup SKUs in item master blocks rehearsal sign-off",
+            "recommended_action": "Escalate I-02 to Data Lead/client data owner; confirm remediation date and rehearsal re-run."
+          }
+        ],
+        "escalation_required": true,
+        "escalation_reason": "Client-owned QA environment R-01 overdue 14d (due 2026-11-30) limits test throughput and compounds burndown stall; needs client-sponsor intervention.",
+        "confidence": "high"
+      },
+      "seconds": 360.3
+    },
+    {
+      "program_id": "tms-mod",
+      "name": "TMS Modernization (Carrier Connectivity & Rating Engine)",
+      "metrics": {
+        "months_reported": 6,
+        "budget_at_completion": 3000000.0,
+        "planned_value": 1500000.0,
+        "earned_value": 1320000.0,
+        "actual_cost": 1530000.0,
+        "cpi": 0.86,
+        "spi": 0.88,
+        "margin_pct_to_date": 20.3,
+        "margin_pct_last_month": 14.1,
+        "margin_trend_pts": -14.0,
+        "unbilled_revenue": 0.0,
+        "raid_open": 4,
+        "raid_open_high": 2,
+        "raid_overdue": [
+          {
+            "id": "I-07",
+            "title": "Connectivity vendor has not delivered carrier sandbox credentials + API spec v3",
+            "severity": "High",
+            "owner": "Client Vendor Manager",
+            "days_overdue": 45
+          },
+          {
+            "id": "A-08",
+            "title": "Decision on Redis caching layer (cost approval)",
+            "severity": "Medium",
+            "owner": "Client Architect",
+            "days_overdue": 16
+          }
+        ],
+        "flags": [
+          "Cost overrun: CPI 0.86 (< 0.88)",
+          "Schedule pressure: SPI 0.88 (< 0.95)",
+          "Margin 14.1% last month is below the 18.0% floor",
+          "Margin eroded 14.0 pts since first reported month",
+          "1 high-severity RAID item(s) overdue >= 14 days"
+        ],
+        "rules_rag": "RED"
+      },
+      "charts": [
+        {
+          "image": "sprint_burndown.png",
+          "trend": "scope_growing",
+          "key_observation": "Actual remains above Plan from Sprint 2 and gap widens: ~905 pts remaining at Sprint 11 vs ~750 planned; burn rate well below ideal line to Sprint 24."
+        }
+      ],
+      "review": {
+        "reported_status": "AMBER",
+        "assessed_status": "RED",
+        "status_mismatch": true,
+        "headline": "AMBER understates cost, schedule, margin and vendor-blocker evidence; assessed RED.",
+        "chart_findings": [
+          {
+            "image": "sprint_burndown.png",
+            "trend": "scope_growing",
+            "key_observation": "Actual remains above Plan from Sprint 2 and gap widens: ~905 pts remaining at Sprint 11 vs ~750 planned; burn rate well below ideal line to Sprint 24."
+          }
+        ],
+        "top_risks": [
+          {
+            "title": "Cost overrun and margin erosion",
+            "category": "cost",
+            "severity": "high",
+            "evidence": "CPI 0.86 (<0.88); AC $1,530,000 vs EV $1,320,000; margin 14.1% last month vs 18.0% floor, -14.0 pts trend.",
+            "recommended_action": "Freeze added engineers (R-09) pending change order; require cost-recovery plan this week."
+          },
+          {
+            "title": "Schedule pressure / vendor blocker",
+            "category": "schedule",
+            "severity": "high",
+            "evidence": "SPI 0.88 (<0.95); EV $1,320,000 vs PV $1,500,000; I-07 High overdue 45d, due 2026-10-30, no sandbox credentials/spec v3; parcel work blocked.",
+            "recommended_action": "Client Partner escalate I-07 to vendor sponsor with dated delivery commitment; do not accept 'recover within phase' without evidence."
+          },
+          {
+            "title": "Rating API latency SLA at risk",
+            "category": "quality",
+            "severity": "high",
+            "evidence": "p95 420 ms vs 300 ms target; R-05 High; A-08 Redis caching decision overdue 16d, due 2026-11-28.",
+            "recommended_action": "Force A-08 decision this week; gate further rating work on caching architecture."
+          }
+        ],
+        "escalation_required": true,
+        "escalation_reason": "High-severity RAID overdue >=14 days (I-07, 45d), CPI/SPI below thresholds, and margin below floor require client-sponsor attention now.",
+        "confidence": "high"
+      },
+      "seconds": 382.0
+    },
+    {
+      "program_id": "pdm-iot",
+      "name": "Predictive Maintenance - Plant IoT (Conveyors & Sorters)",
+      "metrics": {
+        "months_reported": 6,
+        "budget_at_completion": 1800000.0,
+        "planned_value": 900000.0,
+        "earned_value": 900000.0,
+        "actual_cost": 880000.0,
+        "cpi": 1.02,
+        "spi": 1.0,
+        "margin_pct_to_date": 28.5,
+        "margin_pct_last_month": 28.3,
+        "margin_trend_pts": -1.0,
+        "unbilled_revenue": 0.0,
+        "raid_open": 1,
+        "raid_open_high": 0,
+        "raid_overdue": [],
+        "flags": [],
+        "rules_rag": "GREEN"
+      },
+      "charts": [
+        {
+          "image": "sprint_burndown.png",
+          "trend": "on_track",
+          "key_observation": "Actual tracks Plan (ideal) closely through Sprint 11, ~350 story points remaining vs ~350 planned; no divergence or scope increase shown."
+        }
+      ],
+      "review": {
+        "reported_status": "GREEN",
+        "assessed_status": "GREEN",
+        "status_mismatch": false,
+        "headline": "On plan at 50% complete; metrics, RAID, and burndown corroborate PM GREEN.",
+        "chart_findings": [
+          {
+            "image": "sprint_burndown.png",
+            "trend": "on_track",
+            "key_observation": "Actual tracks Plan (ideal) closely through Sprint 11, ~350 story points remaining vs ~350 planned; no divergence or scope increase shown."
+          }
+        ],
+        "top_risks": [
+          {
+            "title": "Plant 2 shutdown window may shift during peak season",
+            "category": "schedule",
+            "severity": "low",
+            "evidence": "RAID R-11 [Low, due 2026-12-20]; PM reports window confirmed for 2026-12-20 with weekend crew mitigation. SPI 1.0, EV $900,000 = PV $900,000.",
+            "recommended_action": "Confirm window lock with Client Plant Manager this week."
+          }
+        ],
+        "escalation_required": false,
+        "escalation_reason": "No high risks, no overdue RAID, no rule flags; CPI 1.02, SPI 1.0, margin 28.5% stable.",
+        "confidence": "high"
+      },
+      "seconds": 266.5
+    },
+    {
+      "program_id": "cx-ai",
+      "name": "AI-Enabled Customer Service Automation (Shipment-Status Agent)",
+      "metrics": {
+        "months_reported": 6,
+        "budget_at_completion": 1200000.0,
+        "planned_value": 600000.0,
+        "earned_value": 564000.0,
+        "actual_cost": 623000.0,
+        "cpi": 0.91,
+        "spi": 0.94,
+        "margin_pct_to_date": 21.6,
+        "margin_pct_last_month": 0.9,
+        "margin_trend_pts": -31.2,
+        "unbilled_revenue": 45000.0,
+        "raid_open": 3,
+        "raid_open_high": 2,
+        "raid_overdue": [
+          {
+            "id": "A-15",
+            "title": "Raise change request for ES/PT language scope",
+            "severity": "High",
+            "owner": "PM",
+            "days_overdue": 22
+          },
+          {
+            "id": "I-16",
+            "title": "Client milestone M3 payment on hold pending containment target",
+            "severity": "Medium",
+            "owner": "Client Finance",
+            "days_overdue": 14
+          }
+        ],
+        "flags": [
+          "Cost pressure: CPI 0.91 (< 0.95)",
+          "Schedule pressure: SPI 0.94 (< 0.95)",
+          "Margin 0.9% last month is below the 18.0% floor",
+          "Margin eroded 31.2 pts since first reported month",
+          "Unbilled revenue $45,000 vs plan (possible unapproved scope / billing delay)",
+          "1 high-severity RAID item(s) overdue >= 14 days"
+        ],
+        "rules_rag": "RED"
+      },
+      "charts": [
+        {
+          "image": "release_burnup.png",
+          "trend": "scope_growing",
+          "key_observation": "Total scope rose from ~400 to ~570 pts (sprints 6-11) vs Plan 400 pts at sprint 24; Completed fell below Plan from sprint 8 and gap widened to ~155 pts at sprint 11."
+        }
+      ],
+      "review": {
+        "reported_status": "AMBER",
+        "assessed_status": "RED",
+        "status_mismatch": true,
+        "headline": "Unapproved ES/PT scope, margin collapse, and payment hold contradict AMBER; delivery is RED.",
+        "chart_findings": [
+          {
+            "image": "release_burnup.png",
+            "trend": "scope_growing",
+            "key_observation": "Total scope rose from ~400 to ~570 pts (sprints 6-11) vs Plan 400 pts at sprint 24; Completed fell below Plan from sprint 8 and gap widened to ~155 pts at sprint 11."
+          }
+        ],
+        "top_risks": [
+          {
+            "title": "Unapproved ES/PT scope absorbing cost",
+            "category": "scope",
+            "severity": "high",
+            "evidence": "A-15 overdue 22d; PM states goodwill, no change request; Total scope +~170 pts on burnup; unbilled vs plan $45,000; CPI 0.91",
+            "recommended_action": "Client Partner to freeze ES/PT work and issue/approve change request this week or stop work."
+          },
+          {
+            "title": "Margin collapse below floor",
+            "category": "cost",
+            "severity": "high",
+            "evidence": "Margin last month 0.9% vs 18.0% floor; trend -31.2 pts; CPI 0.91; AC $623,000 vs EV $564,000",
+            "recommended_action": "Require cost recovery plan and reforecast before further summit demo spend."
+          },
+          {
+            "title": "Milestone payment at risk",
+            "category": "schedule",
+            "severity": "high",
+            "evidence": "I-16 overdue 14d: M3 payment on hold pending containment; containment 41% vs 45% target; SPI 0.94",
+            "recommended_action": "Escalate to client sponsor/finance this week to unblock M3 criteria and summit scope."
+          }
+        ],
+        "escalation_required": true,
+        "escalation_reason": "Client payment hold, unapproved scope, and margin below floor require sponsor decision now.",
+        "confidence": "high"
+      },
+      "seconds": 396.6
+    }
+  ],
+  "brief_markdown": "# Meridian Freight & Industrial \u2014 Weekly Executive Portfolio Brief\n**As of 2026-12-14**\n\n## 1. Bottom line\nThree of four programs are assessed worse than PM-reported, with TMS Modernization and AI-Enabled Customer Service Automation at RED. Only Predictive Maintenance - Plant IoT is corroborated GREEN. Client-sponsor intervention is required this week on overdue blockers, unapproved scope, and margin erosion.\n\n## 2. Portfolio Status\n\n| Program | PM-reported | Sentinel-assessed | Key issue |\n|---|---|---|---|\n| WMS Cloud Migration (12 DCs to SaaS WMS) | GREEN | **AMBER** | CPI 0.93, SPI 0.92; client QA env R-01 overdue 14d; Wave 1 2027-02-15 at risk |\n| TMS Modernization (Carrier Connectivity & Rating Engine) | AMBER | **RED** | CPI 0.86, SPI 0.88; margin 14.1%; vendor blocker I-07 overdue 45d |\n| Predictive Maintenance - Plant IoT | GREEN | **GREEN** | CPI 1.02, SPI 1.0; margin 28.3%; 50% complete |\n| AI-Enabled Customer Service Automation | AMBER | **RED** | CPI 0.91, SPI 0.94; margin 0.9%; unapproved ES/PT scope; payment hold |\n\n## 3. Hidden risks\n- **WMS:** PM GREEN contradicts metrics, overdue RAID, and flat burndown. Client-owned QA delay limits test throughput and compounds schedule pressure.\n- **TMS:** AMBER understates cost, schedule, margin, and vendor-blocker evidence. \"Recover within phase\" is asserted without evidence.\n- **CX AI:** AMBER hides margin collapse below floor, unapproved scope absorbing cost, and a client payment hold blocking M3.\n\n## 4. Top 3 actions this week\n1. **Client Partner / Sponsor:** Escalate I-07 to vendor sponsor for a dated delivery commitment; freeze added engineers (R-09) pending change order.\n2. **Client Partner:** Freeze ES/PT work on CX AI and issue/approve change request or stop work; escalate payment hold / M3 criteria to client sponsor/finance.\n3. **WMS PM / Client Sponsor:** Require recovery plan and re-forecast for Wave 1; unblock R-01 QA environment and confirm I-02 rehearsal re-run date.\n\n## 5. Commercial watch\nMargin is below floor on TMS (14.1%) and critically at CX AI (0.9%), vs. WMS 23.1% and IoT 28.3%. Unapproved CX AI scope and TMS cost overrun pressure threaten EAC and unbilled revenue. No further CX AI demo spend or TMS resourcing without cost-recovery plans and approved change orders.",
+  "escalation_emails": {
+    "wms-cloud": "Subject: WMS Cloud Migration \u2013 Status Update and Support Request\n\nDear [Sponsor name],\n\n**Situation:** The WMS Cloud Migration (12 DCs to SaaS WMS) is currently reported as GREEN, but our assessment is AMBER. Earned value is $1,104,000 against a planned $1,200,000 (SPI 0.92), with cost performance at CPI 0.93.\n\n**Impact:** The burndown has been flat for Sprints 8-11, approximately 200 story points behind plan, putting the 2027-02-15 Wave 1 go-live at risk. Cost pressure is also evident, with actual costs of $1,190,000 exceeding earned value.\n\n**What we are doing:** We are preparing a recovery plan and re-forecast, challenging the EAC and cost drivers, and escalating the overdue migration rehearsal sign-off blocked by duplicate SKUs in the item master (I-02, overdue 9 days).\n\n**Decision/support needed:** We need your intervention to unblock the client-owned QA environment (R-01, overdue 14 days), which is limiting test throughput, and to confirm a remediation date for I-02.\n\nCould we schedule a 30-minute meeting this week to review the recovery plan and confirm next steps?\n\nThank you,\nClient Partner",
+    "tms-mod": "Subject: Escalation: TMS Modernization (Carrier Connectivity & Rating Engine)\n\nDear [Sponsor name],\n\n**Situation:** The project is assessed RED, despite an AMBER report. Cost and schedule performance are below threshold, and a high-severity vendor blocker is now 45 days overdue.\n\n**Impact:** CPI is 0.86 and SPI is 0.88. Actual cost is $1,530,000 against earned value of $1,320,000, with margin at 14.1% versus an 18.0% floor. Parcel connectivity work is blocked by overdue issue I-07 (sandbox credentials/spec v3, due 2026-10-30), and rating API p95 latency is 420 ms versus a 300 ms target.\n\n**What we are doing:** We are pausing added engineers pending a change order, requiring a cost-recovery plan this week, and gating further rating work on the overdue Redis caching decision (A-08).\n\n**Decision/support needed:** Your escalation to the vendor sponsor for a dated I-07 delivery commitment, and confirmation of the A-08 decision this week.\n\nCan we hold a 30-minute meeting this week to agree next steps?\n\nThank you",
+    "cx-ai": "Subject: Escalation: AI-Enabled Customer Service Automation (Shipment-Status Agent)\n\nDear [Sponsor name],\n\n**Situation:** The project is currently assessed as RED, despite an AMBER report. Unapproved ES/PT scope has added approximately 170 points, with total scope rising from ~400 to ~570 points, and completed work now ~155 points behind plan. Margin last month was 0.9% against an 18.0% floor, with CPI 0.91 and SPI 0.94.\n\n**Impact:** The M3 milestone payment is on hold pending containment, which is at 41% versus a 45% target. Continued unapproved work risks further cost, schedule, and payment delays.\n\n**What we are doing:** We are pausing further summit demo spend pending a reforecast and cost recovery plan, and preparing a formal change request for the ES/PT scope.\n\n**Decision needed:** Please confirm this week whether to approve the ES/PT change request or stop that work, and unblock the M3 payment criteria with Finance.\n\nCan we meet for 30 minutes this week to agree next steps?\n\nThank you,\nClient Partner"
+  },
+  "usage": {
+    "llm_calls": 8,
+    "prompt_tokens": 9471,
+    "completion_tokens": 3885,
+    "llm_seconds": 2314.2,
+    "avg_generation_tokens_per_s": 2.38,
+    "avg_prompt_tokens_per_s": 12.7
+  },
+  "total_seconds": 2314.3
+}
