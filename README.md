@@ -103,7 +103,7 @@ flowchart LR
 Requirements: x86-64 Linux or WSL2 with **≥ 24 GB RAM available** (on WSL set `memory=26GB` in `%UserProfile%\.wslconfig`), ~20 GB disk.
 
 ```bash
-git clone https://github.com/<you>/portfolio-sentinel.git && cd portfolio-sentinel
+git clone https://github.com/coursegit24/portfolio-sentinel.git && cd portfolio-sentinel
 scripts/setup_wsl.sh          # uv venv, deps, prebuilt llama.cpp, sample charts
 scripts/download_model.sh     # ~17.4 GB from Hugging Face (resumable)
 scripts/start_model.sh        # OpenAI-compatible server on 127.0.0.1:8080
