@@ -10,6 +10,8 @@ what the charts *show*, flags hidden risks, writes the executive brief and draft
 Because delivery data is client-confidential, **nothing leaves the machine**: a 30B multimodal model runs
 locally via llama.cpp. Zero cloud calls, zero data egress.
 
+📓 **How I built it, and what I learned running a brand-new 30B model on a laptop:** [docs/LEARNINGS.md](docs/LEARNINGS.md)
+
 <!-- RESULTS_START -->
 ![Portfolio Sentinel - live run on a laptop](docs/screenshot_overview.jpg)
 
